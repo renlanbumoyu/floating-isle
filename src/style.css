@@ -1,0 +1,202 @@
+:root {
+  color-scheme: dark;
+  font-family: "Microsoft YaHei UI", "PingFang SC", "Noto Sans CJK SC", sans-serif;
+  color: #fff5e7;
+  background: #292b40;
+  font-synthesis: none;
+  --gold: #f4d5a1;
+  --edge: rgba(255, 239, 212, .23);
+  --gutter: clamp(24px, 5.65vw, 106px);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; min-width: 280px; }
+button { font: inherit; color: inherit; cursor: pointer; }
+button:disabled { cursor: default; opacity: .48; }
+button:focus-visible, canvas:focus-visible { outline: 2px solid #ffe0a6; outline-offset: 4px; }
+button[hidden] { display: none; }
+svg { display: block; }
+.symbols { position: absolute; width: 0; height: 0; pointer-events: none; }
+
+.stage, .grading, .grain { position: fixed; inset: 0; }
+.stage {
+  background: radial-gradient(ellipse at 82% 20%, #efb786 0%, #8c7690 35%, #363a56 74%, #26283d);
+}
+.stage canvas { display: block; width: 100%; height: 100%; cursor: grab; touch-action: none; }
+.stage canvas:active { cursor: grabbing; }
+.stage canvas:focus-visible { outline-offset: -5px; }
+body[data-render-state="still"] .stage {
+  background-image: url('/island-still.webp'), radial-gradient(ellipse at 82% 20%, #efb786, #363a56 76%);
+  background-size: cover;
+  background-position: 75% 50%;
+}
+body[data-render-state="still"] canvas { display: none; }
+.grading {
+  pointer-events: none;
+  background: linear-gradient(90deg, #19182de0 0%, #25243d5e 32%, transparent 63%),
+    linear-gradient(0deg, #151629bf, transparent 20%),
+    linear-gradient(180deg, #18192e65, transparent 17%),
+    radial-gradient(ellipse at 61% 43%, transparent 45%, #201d3629 100%);
+}
+.grain {
+  pointer-events: none;
+  opacity: .16;
+  mix-blend-mode: soft-light;
+  background: url("data:image/svg+xml,%3Csvg viewBox='0 0 170 170' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.81' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Cpath d='M0 0h170v170H0z' filter='url(%23noise)' opacity='.65'/%3E%3C/svg%3E") 0 0 / 170px 170px;
+}
+
+.layout {
+  position: relative;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  min-height: 100svh;
+  padding: 0 var(--gutter);
+  pointer-events: none;
+}
+.masthead, .footer { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.masthead { padding: 26px 0 21px; border-bottom: 1px solid var(--edge); }
+.wordmark { display: flex; align-items: center; gap: 13px; }
+.wordmark-icon { flex: none; }
+.wordmark-name { font-size: 15px; font-weight: 600; letter-spacing: .22em; line-height: 1.25; }
+.wordmark-en { margin-top: 5px; color: #eedaca; font: 9px/1.2 system-ui, sans-serif; letter-spacing: .28em; }
+.sky-switch, .dock {
+  display: inline-flex;
+  align-items: stretch;
+  padding: 4px;
+  gap: 3px;
+  border: 1px solid var(--edge);
+  border-radius: 100px;
+  background: rgba(27, 27, 44, .46);
+  pointer-events: auto;
+}
+.sky-switch button, .dock button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 0 13px;
+  min-height: 36px;
+  border: 0;
+  border-radius: 100px;
+  background: transparent;
+  color: #fff2e3;
+  font-size: 12px;
+  white-space: nowrap;
+  transition: color .2s, background-color .2s;
+}
+.sky-switch button:not(:disabled):hover, .dock button:not(:disabled):hover { background: #ffedca26; }
+.sky-switch button[aria-pressed="true"], .sky-switch button[aria-pressed="true"]:hover { background: #f5d8ad; color: #31293b; }
+.dock button[aria-pressed="true"] { background: #ffedca29; color: #ffe0aa; }
+.sky-switch svg, .dock svg, .cottage-button svg, .input-hint svg {
+  width: 17px;
+  height: 17px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.55;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.intro { align-self: center; justify-self: start; padding: clamp(26px, 5vh, 75px) 0; }
+.entry { display: flex; align-items: center; gap: 12px; color: var(--gold); font-size: 12px; letter-spacing: .25em; }
+.entry-index { font: 12px/1.2 ui-monospace, Consolas, monospace; letter-spacing: .14em; }
+.entry-rule { width: 24px; height: 1px; background: currentColor; opacity: .66; }
+h1 {
+  margin: 20px 0 9px;
+  font: 400 clamp(60px, 6.7vw, 116px)/1.06 "Songti SC", "STSong", "Noto Serif CJK SC", "SimSun", serif;
+  letter-spacing: .095em;
+  text-shadow: 0 4px 25px #1a172a38;
+}
+h1 span { display: block; }
+.subtitle { color: var(--gold); font: italic clamp(22px, 2.15vw, 36px)/1.2 Georgia, serif; }
+.intro p {
+  margin: 21px 0 26px;
+  color: #f8eadcee;
+  font-size: clamp(13px, 1.08vw, 16px);
+  letter-spacing: .045em;
+  line-height: 1.85;
+}
+.cottage-button {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  gap: 15px;
+  padding: 0 15px 0 17px;
+  border: 1px solid #f7dcb38f;
+  border-radius: 3px;
+  background: #2a263f6b;
+  color: #fff2dc;
+  font-size: 13px;
+  letter-spacing: .11em;
+  pointer-events: auto;
+  transition: background-color .2s, color .2s, border-color .2s;
+}
+.cottage-button:not(:disabled):hover { background: #f5d8ad; color: #352d3b; border-color: #f5d8ad; }
+.cottage-button[aria-pressed="true"] svg { transform: rotate(180deg); }
+
+.footer { padding: 17px 0 24px; border-top: 1px solid var(--edge); }
+.input-hint, .scene-status { color: #fff1e2; font-size: 12px; letter-spacing: .07em; }
+.input-hint { display: none; align-items: center; gap: 8px; }
+body[data-render-state="ready"] .input-hint { display: flex; }
+.scene-status:empty { display: none; }
+.scene-status:not(:empty) + .input-hint { display: none; }
+.hint-dot { margin: 0 .55em; color: var(--gold); }
+.touch-hint { display: none; }
+.dock { margin-left: auto; }
+
+@media (pointer: coarse) {
+  .mouse-hint { display: none; }
+  .touch-hint { display: inline; }
+}
+
+@media (max-width: 740px) and (orientation: portrait) {
+  :root { --gutter: clamp(17px, 5vw, 35px); }
+  body[data-render-state="still"] .stage {
+    background-image: url('/island-still-mobile.webp'), radial-gradient(ellipse at 82% 20%, #efb786, #363a56 76%);
+    background-position: center;
+  }
+  .masthead { padding: 17px 0 13px; }
+  .wordmark { gap: 8px; }
+  .wordmark-icon { width: 34px; height: 34px; }
+  .wordmark-name { font-size: 13px; }
+  .wordmark-en { font-size: 8px; letter-spacing: .18em; }
+  .sky-switch { gap: 1px; padding: 3px; }
+  .sky-switch button { padding: 0 9px; min-height: 33px; }
+  .intro { align-self: start; padding: clamp(22px, 4.3vh, 45px) 0 25px; }
+  .entry { font-size: 11px; }
+  h1 { margin: 12px 0 4px; font-size: clamp(44px, 12vw, 78px); letter-spacing: .035em; }
+  h1 span { display: inline; }
+  .subtitle { font-size: 22px; }
+  .intro p { margin: 12px 0 14px; line-height: 1.65; }
+  .cottage-button { min-height: 40px; }
+  .grading {
+    background: linear-gradient(180deg, #1b1a31ad 0%, #21203976 22%, transparent 49%),
+      linear-gradient(0deg, #151629c7, transparent 24%);
+  }
+  .footer { padding: 13px 0 max(15px, env(safe-area-inset-bottom)); gap: 7px; }
+  .input-hint, .scene-status { font-size: 11px; letter-spacing: 0; }
+  .input-hint { gap: 5px; }
+  .input-hint svg { width: 15px; }
+  .dock { padding: 3px; gap: 0; }
+  .dock button { width: 38px; min-height: 38px; padding: 0; }
+  .dock button span { display: none; }
+}
+
+@media (max-width: 340px) {
+  .input-hint svg { display: none; }
+  .dock button { width: 34px; }
+}
+
+@media (max-height: 580px) and (orientation: landscape) {
+  .masthead { padding: 10px 0; }
+  .footer { padding: 8px 0; }
+  .intro { padding: 17px 0; }
+  h1 { font-size: clamp(38px, 9vh, 60px); margin: 10px 0 6px; }
+  h1 span { display: inline; }
+  .intro p { margin: 9px 0 13px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition-duration: .01ms !important; }
+}
+.script-note { position: fixed; bottom: 8px; left: var(--gutter); }

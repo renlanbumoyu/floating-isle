@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#27283c" />
+    <meta name="description" content="一座漂浮在云海里的小岛。用 Three.js 环绕探索岛上的木屋与瀑布。" />
+    <link rel="icon" type="image/svg+xml" href="/isle.svg" />
+    <title>云海浮岛 · 云上小志</title>
+  </head>
+  <body data-sky="dusk" data-render-state="loading">
+    <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <symbol id="icon-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2m0 15v2m9.5-9.5h-2m-15 0h-2M5.3 5.3l1.4 1.4m10.6 10.6 1.4 1.4m0-13.4-1.4 1.4M6.7 17.3l-1.4 1.4"/></symbol>
+      <symbol id="icon-moon" viewBox="0 0 24 24"><path d="M20.6 15a8.8 8.8 0 0 1-11.7-11.7A8.8 8.8 0 1 0 20.6 15Z"/></symbol>
+      <symbol id="icon-arrow" viewBox="0 0 24 24"><path d="M4.5 12h14m-5.5-5.5 5.5 5.5-5.5 5.5"/></symbol>
+      <symbol id="icon-orbit" viewBox="0 0 24 24"><ellipse cx="12" cy="12" rx="10" ry="4.8" transform="rotate(-29 12 12)"/><circle cx="12" cy="12" r="2.6"/></symbol>
+      <symbol id="icon-pause" viewBox="0 0 24 24"><path d="M9 5.5v13m6-13v13"/></symbol>
+      <symbol id="icon-play" viewBox="0 0 24 24"><path d="m9 5.5 10 6.5L9 18.5z"/></symbol>
+      <symbol id="icon-reset" viewBox="0 0 24 24"><path d="M4.5 12a7.5 7.5 0 1 0 2-5.1L4 9.5m0-5v5h5"/></symbol>
+      <symbol id="icon-fullscreen" viewBox="0 0 24 24"><path d="M9 4.5H4.5V9M15 4.5h4.5V9m0 6v4.5H15m-6 0H4.5V15"/></symbol>
+      <symbol id="icon-fullscreen-exit" viewBox="0 0 24 24"><path d="M4.5 9H9V4.5m6 0V9h4.5m0 6H15v4.5m-6 0V15H4.5"/></symbol>
+      <symbol id="icon-mouse" viewBox="0 0 24 24"><rect x="6.5" y="3" width="11" height="18" rx="5.5"/><path d="M12 6.5V10"/></symbol>
+      <symbol id="icon-touch" viewBox="0 0 24 24"><path d="M8.5 12.7V5a1.5 1.5 0 0 1 3 0v6.4l.9-.9a1.5 1.5 0 0 1 2.3.3 1.5 1.5 0 0 1 2.8.9 1.5 1.5 0 0 1 2 1.4v2.5c0 3-2.4 5.4-5.5 5.4h-.5c-2.1 0-3.8-.9-5-2.6l-3-4.1a1.6 1.6 0 0 1 2.5-1.9l2 2.1"/></symbol>
+    </svg>
+
+    <div id="stage" class="stage" aria-busy="true">
+      <canvas id="world" tabindex="0" aria-label="云海浮岛三维场景。方向键环绕，加减键缩放，Home 恢复全景。" aria-describedby="scene-status"></canvas>
+    </div>
+    <div class="grading" aria-hidden="true"></div>
+    <div class="grain" aria-hidden="true"></div>
+
+    <main class="layout">
+      <header class="masthead">
+        <div class="wordmark">
+          <img class="wordmark-icon" src="/isle.svg" width="42" height="42" alt="" />
+          <div><div class="wordmark-name">云上小志</div><div class="wordmark-en">THE SKY ATLAS</div></div>
+        </div>
+        <div class="sky-switch" role="group" aria-label="天空时段">
+          <button type="button" data-time="dusk" data-scene-control aria-pressed="true" disabled>
+            <svg aria-hidden="true"><use href="#icon-sun"/></svg><span>暮色</span>
+          </button>
+          <button type="button" data-time="night" data-scene-control aria-pressed="false" disabled>
+            <svg aria-hidden="true"><use href="#icon-moon"/></svg><span>星夜</span>
+          </button>
+        </div>
+      </header>
+
+      <section class="intro" aria-labelledby="title">
+        <div class="entry"><span class="entry-index">01</span><span class="entry-rule"></span><span>风之群岛</span></div>
+        <h1 id="title"><span>云海</span><span>浮岛</span></h1>
+        <div class="subtitle" lang="en">The Floating Isle</div>
+        <p>一盏灯，一帘瀑布。<br />沿着溪流，你会找到瀑布的源头。</p>
+        <button id="cottage-view" class="cottage-button" type="button" data-scene-control aria-pressed="false" disabled>
+          <span>飞近木屋</span><svg aria-hidden="true"><use href="#icon-arrow"/></svg>
+        </button>
+      </section>
+
+      <footer class="footer">
+        <div id="scene-status" class="scene-status" role="status">正在绘制云海…</div>
+        <div class="input-hint" aria-hidden="true">
+          <svg class="mouse-hint"><use href="#icon-mouse"/></svg>
+          <svg class="touch-hint"><use href="#icon-touch"/></svg>
+          <span class="mouse-hint">拖动环绕<span class="hint-dot">·</span>滚轮缩放</span>
+          <span class="touch-hint">单指环绕<span class="hint-dot">·</span>双指缩放</span>
+        </div>
+        <div class="dock" role="group" aria-label="场景控制">
+          <button id="orbit" type="button" data-scene-control aria-label="自动环绕" aria-pressed="false" title="自动环绕" disabled>
+            <svg aria-hidden="true"><use href="#icon-orbit"/></svg><span>环绕</span>
+          </button>
+          <button id="motion" type="button" data-scene-control aria-label="暂停动效" aria-pressed="false" title="暂停动效" disabled>
+            <svg aria-hidden="true"><use href="#icon-pause"/></svg><span>暂停</span>
+          </button>
+          <button id="reset" type="button" data-scene-control aria-label="恢复全景" title="恢复全景" disabled>
+            <svg aria-hidden="true"><use href="#icon-reset"/></svg><span>复位</span>
+          </button>
+          <button id="fullscreen" type="button" aria-label="进入全屏" title="进入全屏" hidden>
+            <svg aria-hidden="true"><use href="#icon-fullscreen"/></svg><span>全屏</span>
+          </button>
+        </div>
+      </footer>
+    </main>
+    <noscript><p class="script-note">浏览器需要启用 JavaScript 才能探索这座岛。</p></noscript>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
